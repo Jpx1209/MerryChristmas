@@ -774,16 +774,43 @@
 
         replayBtn.addEventListener("click", startSequence);
 
-        // Nút bật/tắt nhạc
+// Bật/tắt & mở khóa âm thanh trên điện thoại
+        const bgMusic = document.getElementById("bgMusic");
         const muteBtn = document.getElementById("muteBtn");
         let isMuted = false;
-        muteBtn.addEventListener("click", () => {
-            const audio = document.getElementById("bgMusic");
-            isMuted = !isMuted;
-            muteBtn.textContent = isMuted ? "🔇" : "🔊";
-            if (audio) {
-                audio.muted = isMuted;
-                if (!isMuted) audio.play().catch(() => { });
+
+        function updateMuteIcon() {
+            muteBtn.textContent = (isMuted || bgMusic.paused) ? "🔇" : "🔊";
+        }
+
+        function unlockAudio(e) {
+            if (muteBtn.contains(e.target)) return;
+            if (!isMuted && bgMusic.paused) {
+                bgMusic.play().then(updateMuteIcon).catch(() => {});
+            }
+            document.removeEventListener("click", unlockAudio);
+            document.removeEventListener("touchstart", unlockAudio);
+        }
+
+        bgMusic.play().then(updateMuteIcon).catch(() => {
+            updateMuteIcon();
+            document.addEventListener("click", unlockAudio, { passive: true });
+            document.addEventListener("touchstart", unlockAudio, { passive: true });
+        });
+
+        muteBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            document.removeEventListener("click", unlockAudio);
+            document.removeEventListener("touchstart", unlockAudio);
+
+            if (bgMusic.paused || isMuted) {
+                isMuted = false;
+                bgMusic.muted = false;
+                bgMusic.play().then(updateMuteIcon).catch(() => {});
+            } else {
+                isMuted = true;
+                bgMusic.muted = true;
+                updateMuteIcon();
             }
         });
 
