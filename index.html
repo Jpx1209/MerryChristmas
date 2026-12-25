@@ -54,6 +54,7 @@
             align-items: center;
             justify-content: center;
             backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             transition: 0.25s;
         }
 
@@ -183,12 +184,9 @@
         }
 
         @keyframes blink {
-
-            0%,
-            100% {
+            0%, 100% {
                 opacity: 1;
             }
-
             50% {
                 opacity: 0;
             }
@@ -283,8 +281,6 @@
         /***********************************************************
          * 1. TÙY CHỈNH NỘI DUNG & ẢNH Ở ĐÂY
          ***********************************************************/
-
-
         const CONFIG = {
             // Các câu gõ bên cạnh cây thông
             sideMessages: [
@@ -318,14 +314,22 @@
         const canvas = document.getElementById("scene");
         const ctx = canvas.getContext("2d");
 
-        let W = canvas.width = window.innerWidth;
-        let H = canvas.height = window.innerHeight;
+        let W = window.innerWidth;
+        let H = window.innerHeight;
 
-        window.addEventListener("resize", () => {
-            W = canvas.width = window.innerWidth;
-            H = canvas.height = window.innerHeight;
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            canvas.style.width = W + "px";
+            canvas.style.height = H + "px";
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             buildTargets();
-        });
+        }
+
+        window.addEventListener("resize", resizeCanvas);
 
         const PARTICLE_COUNT = 2400;
         const particles = [];
@@ -433,6 +437,8 @@
             }
         }
 
+        resizeCanvas();
+
         // Hàm cập nhật đích đến cho từng hạt theo mode hiện tại
         function getTargetPosition(p, i) {
             if (mode === "tree") {
@@ -497,6 +503,7 @@
          * 4. PHÁO HOA & BÔNG TUYẾT
          ***********************************************************/
         function spawnFirework() {
+            if (document.hidden) return;
             const fx = W * (0.2 + Math.random() * 0.6);
             const fy = H * (0.14 + Math.random() * 0.25);
             const count = 34;
@@ -553,6 +560,7 @@
                 div.className = "photo-card";
                 const img = document.createElement("img");
                 img.src = src;
+                img.alt = "Christmas memory";
                 div.appendChild(img);
                 photoLayer.appendChild(div);
                 return div;
@@ -687,11 +695,12 @@
         }
 
         function typeWriter(el, text, speed, done) {
+            const chars = Array.from(text);
             let i = 0;
             el.innerHTML = "";
             function step() {
-                if (i < text.length) {
-                    el.innerHTML = text.slice(0, i + 1) + '<span class="cursor"></span>';
+                if (i < chars.length) {
+                    el.innerHTML = chars.slice(0, i + 1).join("") + '<span class="cursor"></span>';
                     i++;
                     timers.push(setTimeout(step, speed));
                 } else {
@@ -728,7 +737,7 @@
             sideText.style.opacity = "0";
             cardOverlay.classList.add("show");
             typeWriter(cardTyping, CONFIG.cardMessage, 32, () => {
-                // Tự động chuyển sang màn hạt chữ sau 1.5s khi gõ xong
+                // Tự động chuyển sang màn hạt chữ sau 1.8s khi gõ xong
                 timers.push(setTimeout(startParticleTextShow, 1800));
             });
         }
@@ -774,7 +783,7 @@
         function unlockAudio(e) {
             if (muteBtn.contains(e.target)) return;
             if (!isMuted && bgMusic.paused) {
-                bgMusic.play().then(updateMuteIcon).catch(() => { });
+                bgMusic.play().then(updateMuteIcon).catch(() => {});
             }
             document.removeEventListener("click", unlockAudio);
             document.removeEventListener("touchstart", unlockAudio);
@@ -794,7 +803,7 @@
             if (bgMusic.paused || isMuted) {
                 isMuted = false;
                 bgMusic.muted = false;
-                bgMusic.play().then(updateMuteIcon).catch(() => { });
+                bgMusic.play().then(updateMuteIcon).catch(() => {});
             } else {
                 isMuted = true;
                 bgMusic.muted = true;
