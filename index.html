@@ -283,19 +283,7 @@
         /***********************************************************
          * 1. TÙY CHỈNH NỘI DUNG & ẢNH Ở ĐÂY
          ***********************************************************/
-        const bgMusic = document.getElementById("bgMusic");
 
-        // Thử tự động phát ngay khi mở trang       
-        bgMusic.play().catch(() => {
-            // Nếu bị trình duyệt chặn, phát ngay ở lần chạm/click đầu tiên
-            const unlockAudio = () => {
-                bgMusic.play();
-                document.removeEventListener("click", unlockAudio);
-                document.removeEventListener("touchstart", unlockAudio);
-            };
-            document.addEventListener("click", unlockAudio);
-            document.addEventListener("touchstart", unlockAudio);
-        });
 
         const CONFIG = {
             // Các câu gõ bên cạnh cây thông
@@ -774,7 +762,7 @@
 
         replayBtn.addEventListener("click", startSequence);
 
-// Bật/tắt & mở khóa âm thanh trên điện thoại
+        // Bật/tắt & mở khóa âm thanh trên điện thoại
         const bgMusic = document.getElementById("bgMusic");
         const muteBtn = document.getElementById("muteBtn");
         let isMuted = false;
@@ -786,7 +774,7 @@
         function unlockAudio(e) {
             if (muteBtn.contains(e.target)) return;
             if (!isMuted && bgMusic.paused) {
-                bgMusic.play().then(updateMuteIcon).catch(() => {});
+                bgMusic.play().then(updateMuteIcon).catch(() => { });
             }
             document.removeEventListener("click", unlockAudio);
             document.removeEventListener("touchstart", unlockAudio);
@@ -806,7 +794,7 @@
             if (bgMusic.paused || isMuted) {
                 isMuted = false;
                 bgMusic.muted = false;
-                bgMusic.play().then(updateMuteIcon).catch(() => {});
+                bgMusic.play().then(updateMuteIcon).catch(() => { });
             } else {
                 isMuted = true;
                 bgMusic.muted = true;
