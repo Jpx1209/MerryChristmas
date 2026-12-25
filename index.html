@@ -276,7 +276,7 @@
     <!-- Vòng quay ảnh bay quanh trái tim -->
     <div class="photo-layer" id="photoLayer"></div>
 
-    <!-- Nhạc nền (tuỳ chọn: thay src bằng file .mp3 của bạn) -->
+    <!-- Nhạc nền -->
     <audio id="bgMusic" src="MerryChristmas.mp3" loop preload="auto"></audio>
 
     <script>
@@ -296,6 +296,7 @@
             document.addEventListener("click", unlockAudio);
             document.addEventListener("touchstart", unlockAudio);
         });
+
         const CONFIG = {
             // Các câu gõ bên cạnh cây thông
             sideMessages: [
@@ -314,27 +315,14 @@
                 "Mọi ước mơ đều trở\nthành hiện thực.",
                 "Một năm mới đầy năng\nlượng và may mắn"
             ],
-            // Thay bằng link ảnh của bạn (mặc định dùng ảnh SVG mẫu)
+            // 4 ảnh của bạn
             photos: [
-                createSamplePhoto("#ff9a9e", "#fecfef", "🎁"),
-                createSamplePhoto("#a18cd1", "#fbc2eb", "🎄"),
-                createSamplePhoto("#fad0c4", "#ffd1ff", "💖"),
-                createSamplePhoto("#fbc2eb", "#a6c1ee", "❄️"),
-                createSamplePhoto("#ffecd2", "#fcb69f", "🎅"),
-                createSamplePhoto("#f6d365", "#fda085", "✨")
+                "audi88888.jpg",
+                "audir88.jpg",
+                "audir888.jpg",
+                "audir8888.jpg"
             ]
         };
-
-        function createSamplePhoto(c1, c2, emoji) {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
-        </linearGradient></defs>
-        <rect width="150" height="150" fill="url(#g)"/>
-        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="60">${emoji}</text>
-      </svg>`;
-            return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-        }
 
         /***********************************************************
          * 2. KHỞI TẠO CANVAS & HỆ THỐNG HẠT
@@ -786,7 +774,7 @@
 
         replayBtn.addEventListener("click", startSequence);
 
-        // Nút bật/tắt nhạc (nếu bạn gắn thẻ <audio id="bgMusic">)
+        // Nút bật/tắt nhạc
         const muteBtn = document.getElementById("muteBtn");
         let isMuted = false;
         muteBtn.addEventListener("click", () => {
